@@ -16,7 +16,9 @@ _Sorted by date, newest first._
 
 <!-- BEGIN ENTRIES (auto-managed by compound-learning skill — preserve markers) -->
 
-_No entries yet. The first compound learning will appear here once captured._
+- [2026-05-06 — Lazy-init external service clients so `next build` works without secrets](./architecture/2026-05-06-lazy-external-client-pattern.md) — `nextjs`, `build`, `pattern`
+- [2026-05-06 — Validate AI-generated templates with the full quality gate before trusting them](./conventions/2026-05-06-validate-generated-templates.md) — `workflow`, `validation`, `ai-generated`
+- [2026-05-06 — Tailwind v4 needs `@tailwindcss/postcss` (not `tailwindcss`) in `postcss.config`](./bugs/2026-05-06-tailwind-v4-postcss-package-rename.md) — `tailwind`, `tailwind-v4`, `postcss`
 
 <!-- END ENTRIES -->
 
