@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.cursor.com/mcp.json",
+  "_comment": "MCP server configuration for this project. Servers requiring secrets pull them from environment variables (set in your shell, .env, or Vercel). Servers commented-out via the `_disabled` key are documented but not active until you provide the required env vars.",
+  "mcpServers": {
+    "vercel": {
+      "_purpose": "Manage deployments, env vars, logs, projects on Vercel. Search Vercel docs.",
+      "_usedBy": ["deploy-to-vercel", "ship-pr"],
+      "_note": "Official hosted MCP (HTTP + OAuth). On first use, Cursor will show a 'Needs login' prompt — click to authorize. Source: https://vercel.com/docs/mcp/vercel-mcp",
+      "url": "https://mcp.vercel.com"
+    },
+    "github": {
+      "_purpose": "Manage issues, PRs, branches, repos, releases on GitHub.",
+      "_usedBy": ["ship-pr", "compound-learning"],
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+    "figma": {
+      "_purpose": "Read Figma designs (get_design_context, get_screenshot, get_metadata) and write back via use_figma.",
+      "_usedBy": ["/figma slash command", "implementer (when implementing from a design)"],
+      "command": "npx",
+      "args": ["-y", "figma-developer-mcp"],
+      "env": {
+        "FIGMA_API_KEY": "${FIGMA_API_KEY}"
+      }
+    },
+    "chrome-devtools": {
+      "_purpose": "Drive a Chrome instance to verify UI changes — screenshots, console logs, network panel.",
+      "_usedBy": ["reviewer (UI verification)", "implementer (visual regression)"],
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp"]
+    },
+    "sentry": {
+      "_purpose": "Read errors and incidents from Sentry. Activate once production monitoring is wired.",
+      "_usedBy": ["compound-learning (when investigating an incident)"],
+      "_disabled": true,
+      "command": "npx",
+      "args": ["-y", "@sentry/mcp-server"],
+      "env": {
+        "SENTRY_AUTH_TOKEN": "${SENTRY_AUTH_TOKEN}",
+        "SENTRY_ORG": "${SENTRY_ORG}"
+      }
+    }
+  }
+}

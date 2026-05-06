@@ -1,0 +1,68 @@
+---
+description: Testing conventions (TDD-first)
+globs: **/*.{test,spec}.{ts,tsx}, tests/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Testing conventions
+
+## Philosophy
+
+- **TDD by default**: write the failing test first, then the implementation, then refactor.
+- Test behavior, not implementation. If renaming an internal function breaks tests, the tests are too tightly coupled.
+- One assertion concept per test — multiple `expect` calls are fine if they describe one behavior.
+- Tests are documentation. The test name describes what the system does in plain English.
+
+## Stack
+
+- **Unit / component**: Vitest + React Testing Library
+- **E2E**: Playwright (for critical user flows only — keep the suite small and fast)
+- **Type tests**: `tsd` or `expectTypeOf` from Vitest
+
+## File layout
+
+- Co-locate unit tests next to source: `Button.tsx` ↔ `Button.test.tsx`.
+- Integration / E2E tests in `tests/e2e/`.
+- Test helpers in `tests/helpers/` — never imported into production code.
+
+## Naming
+
+- `describe('<unit under test>', () => { ... })` at top
+- `it('<does what, given what>', ...)` — read it as a sentence
+
+```ts
+describe('parseSlug', () => {
+  it('returns null when input is empty', () => { ... });
+  it('strips trailing slashes', () => { ... });
+});
+```
+
+## React components
+
+- Query by accessible role / name first (`getByRole('button', { name: /save/i })`).
+- Fall back to `getByLabelText` for form fields.
+- `getByTestId` is a last resort — if you need it, the component probably lacks proper semantics.
+- Never assert on class names or DOM structure directly.
+
+## Mocking
+
+- Mock at the boundary (network, filesystem, time), never internal modules.
+- `vi.mock` for module-level mocks; MSW for HTTP mocks.
+- Reset mocks between tests (`beforeEach`).
+
+## Coverage
+
+- Aim for meaningful coverage, not a percentage. 100% coverage of trivial code is worthless.
+- Required coverage: every public API in `lib/`, every Server Action, every critical user flow.
+
+## Performance
+
+- Tests should run in < 5s for the full unit suite. If slow, profile with `vitest --reporter=verbose`.
+- Parallelize aggressively; avoid shared state between tests.
+
+## Anti-patterns to refuse
+
+- Tests that snapshot entire JSX trees (use targeted assertions)
+- `setTimeout` in tests (use `vi.useFakeTimers` or `await waitFor`)
+- Conditional logic inside tests (`if`, `?:`) — split into separate `it` blocks
+- Mocking the unit under test

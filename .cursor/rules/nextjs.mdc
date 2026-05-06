@@ -1,0 +1,47 @@
+---
+description: Next.js 16 App Router conventions for this project
+globs: app/**/*.{ts,tsx}, lib/**/*.{ts,tsx}, middleware.ts, next.config.{ts,mjs}
+alwaysApply: false
+---
+
+# Next.js conventions
+
+## Router
+
+- App Router only — never `pages/`. Server Components by default; mark `"use client"` only when crossing into interactivity (state, effects, browser APIs, event handlers).
+- Layouts: prefer route group layouts over deeply nested layout files.
+- Loading and error UI: provide `loading.tsx` and `error.tsx` for any route segment that fetches data.
+- `not-found.tsx` for any segment that can 404.
+
+## Data fetching
+
+- Fetch in Server Components first. Only escalate to Server Actions or Route Handlers when mutating or when the client genuinely needs the call.
+- Use `fetch` with `cache` and `next.revalidate` options explicitly — never rely on defaults silently.
+- For Cache Components (Next 16): use the `use cache` directive with explicit `cacheLife` and `cacheTag`. Migrate away from `unstable_cache`.
+
+## Server Actions
+
+- Mark with `"use server"` at top of file or function.
+- Validate input with Zod (or equivalent) before any side effect.
+- Return typed results, not raw `Response` objects.
+- Pair with `useActionState` on the client side for progressive enhancement.
+
+## Performance
+
+- Use `<Image>` from `next/image` always — never raw `<img>`.
+- Use `next/font` for fonts — never `<link>` to Google Fonts.
+- Dynamic imports for heavy client-only components (`next/dynamic` with `ssr: false` only when justified).
+- Avoid `'use client'` at the route boundary — push it down to leaf components.
+
+## Routing patterns
+
+- Use parallel routes (`@slot`) for dashboards with independent panels.
+- Intercepting routes (`(.)`, `(..)`) for modals overlaying existing pages.
+- Route groups `(group)` for organizing without affecting URL structure.
+
+## Anti-patterns to refuse
+
+- `getServerSideProps` / `getStaticProps` (Pages Router only)
+- `useEffect` to fetch data in a component that could be a Server Component
+- Importing server-only modules into client components
+- Large barrel files (`index.ts` re-exports) — they bloat HMR

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "_comment": "Hooks for the AI workflow ecosystem. Each entry uses the narrowest event possible. All scripts live in .cursor/hooks/ and must be executable.",
+  "hooks": {
+    "afterFileEdit": [
+      {
+        "_purpose": "Auto-format and lint TypeScript/TSX files after the agent edits them.",
+        "command": ".cursor/hooks/format-after-edit.sh",
+        "timeout": 30
+      },
+      {
+        "_purpose": "Remind the agent of React best practices after editing a TSX file.",
+        "type": "prompt",
+        "prompt": "You just edited a .tsx file. Quickly verify: 1) Server Components by default unless interactivity needed, 2) no unnecessary `useEffect` for data fetching, 3) accessible roles and labels on interactive elements, 4) tailwind tokens (no arbitrary [#xxxxxx] values), 5) no implicit `any`. If the edit violates any of these, propose a fix in the next message.",
+        "timeout": 15
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "_purpose": "Run typecheck and tests before any `git commit` so broken code never lands.",
+        "command": ".cursor/hooks/precommit-verify.sh",
+        "matcher": "^git\\s+commit",
+        "timeout": 120,
+        "failClosed": true
+      }
+    ],
+    "sessionEnd": [
+      {
+        "_purpose": "Prompt the agent to capture a compound learning if the session solved something non-trivial.",
+        "type": "prompt",
+        "prompt": "This session is ending. Did we solve a non-trivial problem (one that took >30 min, revealed a non-obvious decision, or surfaced tribal knowledge)? If yes, follow the `compound-learning` skill at `.cursor/skills/compound-learning/SKILL.md` to capture the learning to `docs/solutions/`. If not, simply respond `no learning to capture`.",
+        "timeout": 30
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+---
+description: TypeScript strict-mode conventions
+globs: **/*.{ts,tsx}
+alwaysApply: true
+---
+
+# TypeScript conventions
+
+## Strictness baseline
+
+- `strict: true` in `tsconfig.json` is non-negotiable.
+- Additionally enabled: `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`.
+- No `any`. If you reach for `any`, you are missing a type — find it or use `unknown` and narrow.
+- No non-null assertions (`!`) without a justifying comment on the same line.
+
+## Type-first thinking
+
+- Define the type before writing the implementation when the shape is non-trivial.
+- Prefer `type` aliases for unions and primitives; `interface` for object shapes intended to be extended.
+- Co-locate types with their consumers; promote to `lib/types/` only when shared by 2+ modules.
+
+## Inference over annotation
+
+- Let TypeScript infer return types for internal functions; annotate exports.
+- Annotate function parameters always — never rely on contextual typing for public APIs.
+- Use `satisfies` to constrain shape while preserving narrow types.
+
+## Error handling
+
+- `unknown` in `catch` clauses (TS 4.4+ default with strict).
+- Narrow with `instanceof Error`, `z.parse()`, or custom type guards before accessing properties.
+- Result types (`{ ok: true, data } | { ok: false, error }`) for expected failures; throw for truly exceptional cases.
+
+## Imports
+
+- Path alias `@/*` → project root.
+- Type-only imports: `import type { ... }` — keeps runtime imports lean.
+- No barrel files (`index.ts` re-exports) — they degrade Turbopack HMR.
+
+## Generics
+
+- Single-letter generics (`T`, `K`, `V`) only for trivially obvious uses; descriptive names otherwise (`TItem`, `TKey`).
+- Constrain generics (`extends`) — unconstrained generics are usually a smell.
+
+## Anti-patterns to refuse
+
+- `any` (use `unknown` + narrowing)
+- `as` casts without a runtime check (use `satisfies` or type guards)
+- `@ts-ignore` (use `@ts-expect-error` with a comment explaining the constraint)
+- Enum types — use `as const` object literals or string union types instead
+- Namespaces — use modules

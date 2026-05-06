@@ -1,0 +1,50 @@
+---
+description: Tailwind CSS conventions and shadcn/ui composition rules
+globs: app/**/*.{ts,tsx}, components/**/*.{ts,tsx}, tailwind.config.{ts,js}
+alwaysApply: false
+---
+
+# Tailwind & shadcn/ui conventions
+
+## Tokens are the source of truth
+
+- All colors, spacing, radii, and typography come from `tailwind.config.ts` `theme.extend`.
+- Never use arbitrary values like `bg-[#ff0000]` or `p-[13px]` without justifying why a token doesn't fit. If a token is missing, **add the token**, don't bypass it.
+- Semantic color tokens (`bg-background`, `text-foreground`, `border-border`) over raw color tokens (`bg-slate-900`).
+
+## shadcn/ui
+
+- Components live in `components/ui/` — copied via `npx shadcn@latest add <name>`, then owned by us.
+- Customize copied components freely; do not re-install over local edits without diffing first.
+- Compose primitives instead of creating new ones. A "Card with header and footer" is `<Card>` + `<CardHeader>` + `<CardContent>` + `<CardFooter>`, not a new `BlogCard` wrapper unless reused 3+ times.
+- Use `cn()` from `lib/utils.ts` (or `@/lib/cn`) for conditional classes — never string concatenation.
+
+## Class ordering
+
+- Follow Tailwind's recommended order (layout → spacing → sizing → typography → visual → state).
+- Use the official `prettier-plugin-tailwindcss` to enforce automatically.
+
+## Responsive design
+
+- Mobile-first always. Default classes target mobile; `sm:`, `md:`, `lg:` add upward.
+- Avoid `xl:` and `2xl:` unless the design genuinely calls for ultra-wide variants.
+- Use `container` class with explicit `max-w` rather than fixed pixel widths.
+
+## Dark mode
+
+- `class` strategy (`darkMode: "class"` in config).
+- Toggle via `next-themes` or equivalent.
+- Test every new component in both modes — do not ship without verifying dark mode.
+
+## Animation
+
+- Use `tailwindcss-animate` for entrance / exit transitions.
+- Prefer CSS transitions over JS animations for hover / focus states.
+- For complex motion, reach for Framer Motion — but only when CSS cannot express it.
+
+## Anti-patterns to refuse
+
+- Inline `style={{}}` for anything Tailwind can express
+- `!important` (`!bg-red-500`) — fix specificity instead
+- Custom CSS files for component-level styles (use Tailwind classes)
+- Re-implementing a shadcn primitive that already exists
