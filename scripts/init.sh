@@ -64,6 +64,17 @@ REPO=$(ask "Repo name" "$PROJECT_NAME")
 YEAR=$(date +%Y)
 
 # ---------------------------------------------------------------------------
+# Ensure a git repo exists (degit and zip downloads strip .git)
+# ---------------------------------------------------------------------------
+
+if [[ ! -d .git ]]; then
+  bold "Initializing git repository..."
+  git init --quiet
+  git add -A
+  green "  Repo initialized; all files staged."
+fi
+
+# ---------------------------------------------------------------------------
 # Replace placeholders
 # ---------------------------------------------------------------------------
 
