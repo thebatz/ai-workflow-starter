@@ -33,16 +33,17 @@ pnpm install
 
 Search for and replace these tokens across the repo (excluding `.git/`, `node_modules/`, lockfiles):
 
-| Placeholder | Replace with | Source |
-|---|---|---|
-| `{{PROJECT_NAME}}` | The project's slug name | Ask the user |
-| `{{PROJECT_DESCRIPTION}}` | One-line project description | Ask the user |
-| `{{OWNER}}` | GitHub owner (user or org) | `gh api user --jq .login` |
-| `{{REPO}}` | Repo name (defaults to project slug) | Ask the user |
+| Placeholder               | Replace with                                | Source                    |
+| ------------------------- | ------------------------------------------- | ------------------------- |
+| `{{PROJECT_NAME}}`        | The project's slug name                     | Ask the user              |
+| `{{PROJECT_DESCRIPTION}}` | One-line project description                | Ask the user              |
+| `{{OWNER}}`               | GitHub owner (user or org)                  | `gh api user --jq .login` |
+| `{{REPO}}`                | Repo name (defaults to project slug)        | Ask the user              |
+| `{{YEAR}}`                | Current year for the LICENSE copyright line | `date +%Y`                |
 
 Use `rg -l '{{PROJECT_NAME}}'` to find files first, then `StrReplace` with `replace_all: true` per file.
 
-Files with placeholders include: `package.json`, `README.md`, `vercel.json`, `app/layout.tsx` metadata, `app/page.tsx`.
+Files with placeholders include: `package.json`, `app/layout.tsx` metadata, `app/page.tsx`, `LICENSE`. (`scripts/init.sh` substitutes all of them in one pass.)
 
 ### 3. Initialize git history (if not done)
 

@@ -15,7 +15,7 @@ The methodology spine is **Compound Engineering**: every problem solved produces
 
 ```bash
 # 1. Bootstrap a new app from this template
-npx degit <owner>/ai-workflow-starter my-new-app
+npx degit thebatz/ai-workflow-starter my-new-app
 cd my-new-app
 
 # 2. Install and initialize
@@ -32,14 +32,14 @@ Open [http://localhost:3000](http://localhost:3000).
 
 The ecosystem is organized in seven layers:
 
-| Layer | What lives here | Where |
-|---|---|---|
-| **Interface** | Custom prompts, slash commands | `.cursor/prompts/` |
-| **Capability** | Skills (procedures), Subagents (specialized workers) | `.cursor/skills/`, `.cursor/agents/` |
-| **Automation** | Hooks (event-driven triggers) | `.cursor/hooks.json` |
-| **Tools** | MCP server configuration | `.cursor/mcp.json` |
-| **Foundation** | Universal agent instructions, file-pattern rules, knowledge | `AGENTS.md`, `.cursor/rules/`, `docs/solutions/` |
-| **Scaffolding** | The Next.js + Vercel template itself | repo root |
+| Layer           | What lives here                                             | Where                                            |
+| --------------- | ----------------------------------------------------------- | ------------------------------------------------ |
+| **Interface**   | Custom prompts, slash commands                              | `.cursor/prompts/`                               |
+| **Capability**  | Skills (procedures), Subagents (specialized workers)        | `.cursor/skills/`, `.cursor/agents/`             |
+| **Automation**  | Hooks (event-driven triggers)                               | `.cursor/hooks.json`                             |
+| **Tools**       | MCP server configuration                                    | `.cursor/mcp.json`                               |
+| **Foundation**  | Universal agent instructions, file-pattern rules, knowledge | `AGENTS.md`, `.cursor/rules/`, `docs/solutions/` |
+| **Scaffolding** | The Next.js + Vercel template itself                        | repo root                                        |
 
 See [`docs/architecture.md`](docs/architecture.md) for the full diagram and rationale.
 

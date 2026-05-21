@@ -6,7 +6,7 @@
 
 This repository is the **AI Workflow Starter** — a layered ecosystem that combines reusable AI primitives (skills, subagents, hooks, MCP integrations) with a Next.js + Vercel application template. It is meant to be used in two ways:
 
-1. **As a project template**: bootstrap a new application with the full AI workflow pre-wired (`npx degit <owner>/ai-workflow-starter my-new-app`).
+1. **As a project template**: bootstrap a new application with the full AI workflow pre-wired (`npx degit thebatz/ai-workflow-starter my-new-app`).
 2. **As a reference**: study the architecture and copy patterns into existing projects.
 
 The methodology spine is **Compound Engineering**: every problem solved produces a learning doc in `docs/solutions/` that future agents read before starting work.
@@ -29,13 +29,13 @@ This repo's skills live in `.cursor/skills/` and codify our procedures. Whenever
 
 Authoritative skills shipped with this template:
 
-| Skill | When to load |
-|---|---|
-| `bootstrap-project` | Setting up a fresh app from this template |
-| `deploy-to-vercel` | First deploy or syncing env vars |
-| `add-feature-with-tdd` | Implementing any new feature or bugfix |
-| `ship-pr` | Going from working tree to merged PR |
-| `compound-learning` | Capturing a learning after solving a problem |
+| Skill                  | When to load                                 |
+| ---------------------- | -------------------------------------------- |
+| `bootstrap-project`    | Setting up a fresh app from this template    |
+| `deploy-to-vercel`     | First deploy or syncing env vars             |
+| `add-feature-with-tdd` | Implementing any new feature or bugfix       |
+| `ship-pr`              | Going from working tree to merged PR         |
+| `compound-learning`    | Capturing a learning after solving a problem |
 
 ### 2. Consult learnings before starting work
 
@@ -65,7 +65,7 @@ Never shell out to `gh`, `vercel`, `figma-cli`, etc. when an MCP equivalent exis
 - **No barrel files** — direct imports only (Turbopack hot-reload performance)
 - **Tailwind**: tokens defined in `tailwind.config.ts` are the source of truth; do not introduce arbitrary `[#xxxxxx]` color values without justification
 - **Tests**: co-located `*.test.ts(x)` files; integration tests in `tests/`
-- **Comments**: explain *why*, never *what*. Self-documenting code first.
+- **Comments**: explain _why_, never _what_. Self-documenting code first.
 
 ## Workflow defaults
 

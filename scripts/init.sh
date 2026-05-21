@@ -61,6 +61,7 @@ PROJECT_NAME=$(ask "Project name (slug)" "$(basename "$PWD")")
 PROJECT_DESC=$(ask "One-line description" "")
 OWNER=$(ask "GitHub owner (user or org)" "$(gh api user --jq .login 2>/dev/null || echo '')")
 REPO=$(ask "Repo name" "$PROJECT_NAME")
+YEAR=$(date +%Y)
 
 # ---------------------------------------------------------------------------
 # Replace placeholders
@@ -79,11 +80,12 @@ git ls-files | while read -r f; do
   case "$f" in
     *.png|*.jpg|*.jpeg|*.gif|*.ico|*.woff*|*.ttf) continue ;;
   esac
-  if grep -l -q '{{PROJECT_NAME}}\|{{PROJECT_DESCRIPTION}}\|{{OWNER}}\|{{REPO}}' "$f" 2>/dev/null; then
+  if grep -l -q '{{PROJECT_NAME}}\|{{PROJECT_DESCRIPTION}}\|{{OWNER}}\|{{REPO}}\|{{YEAR}}' "$f" 2>/dev/null; then
     "${SED_INPLACE[@]}" "s|{{PROJECT_NAME}}|${PROJECT_NAME}|g" "$f"
     "${SED_INPLACE[@]}" "s|{{PROJECT_DESCRIPTION}}|${PROJECT_DESC}|g" "$f"
     "${SED_INPLACE[@]}" "s|{{OWNER}}|${OWNER}|g" "$f"
     "${SED_INPLACE[@]}" "s|{{REPO}}|${REPO}|g" "$f"
+    "${SED_INPLACE[@]}" "s|{{YEAR}}|${YEAR}|g" "$f"
   fi
 done
 
